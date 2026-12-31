@@ -16,6 +16,13 @@ chmod +x nenga-linux-amd64
 ./nenga-linux-amd64 open 2027.nenga
 ```
 
-Windows は `nenga.exe demo 2027.nenga --to ソフ研 --from れるらて` のあと `nenga.exe open 2027.nenga`。
+Windows はダウンロードした `nenga.exe` をフォルダに置き、そのフォルダでターミナルを開いて実行する。
+
+```
+.\nenga.exe demo 2027.nenga --to ソフ研 --from れるらて
+.\nenga.exe open 2027.nenga
+```
+
+コマンドプロンプトなら先頭の `.\` を付けずに `nenga.exe demo 2027.nenga --to ソフ研 --from れるらて` と書く。色が正しく出ないときは Windows Terminal を使う。
 
 ソースからビルドするなら Go を入れて `go build -o nenga .`。
