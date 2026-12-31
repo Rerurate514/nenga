@@ -1,9 +1,21 @@
 # nenga
 
-年賀状を `.nenga` という独自のバイナリファイルにして、専用のエンジンで開いて見るやつ。2027年の未年向けに羊の絵が入ってる。エンジンは Go 製の単一バイナリで、Windows と Linux で動く。
+## 導入
+
+`dist/` から使う OS のバイナリを取ってくる。
+
+- Windows: `dist/nenga.exe`
+- Linux (x86_64): `dist/nenga-linux-amd64`
+- Linux (arm64): `dist/nenga-linux-arm64`
+
+Linux では実行権限を付ける。
 
 ```
-nenga open 2027.nenga
+chmod +x nenga-linux-amd64
+./nenga-linux-amd64 demo 2027.nenga --to ソフ研 --from れるらて
+./nenga-linux-amd64 open 2027.nenga
 ```
 
-`nenga demo` で見本が作れる。ビルドは `go build -o nenga .`。
+Windows は `nenga.exe demo 2027.nenga --to ソフ研 --from れるらて` のあと `nenga.exe open 2027.nenga`。
+
+ソースからビルドするなら Go を入れて `go build -o nenga .`。
