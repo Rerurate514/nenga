@@ -364,10 +364,18 @@ const sheepArt = `
 `
 
 func cmdDemo(args []string) {
-	pos, _ := parseArgs(args)
+	pos, flags := parseArgs(args)
 	outPath := "2027.nenga"
 	if len(pos) > 0 {
 		outPath = pos[0]
+	}
+	to := flags["to"]
+	if to == "" {
+		to = "太郎"
+	}
+	from := flags["from"]
+	if from == "" {
+		from = "花子"
 	}
 	tmp := strings.Split(strings.TrimPrefix(sheepArt, "\n"), "\n")
 	if len(tmp) > 0 && tmp[len(tmp)-1] == "" {
@@ -398,7 +406,7 @@ func cmdDemo(args []string) {
 		}
 	}
 	n := &Nenga{
-		Meta: Meta{To: "太郎", From: "花子"},
+		Meta: Meta{To: to, From: from},
 		Msg:  "本年もよろしくお願いします。よい未年に！",
 		Art:  art,
 		W:    w,
